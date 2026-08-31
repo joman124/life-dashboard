@@ -123,6 +123,27 @@ export function lastNDates(endISO: string, n: number): string[] {
   return out;
 }
 
+/**
+ * The Monday of the ISO week containing `iso`. Weeks are named by their
+ * Monday throughout, so a week is a plain YYYY-MM-DD string that sorts,
+ * compares and formats like any other date in this project.
+ */
+export function startOfWeek(iso: string): string {
+  const dow = (parseUTC(iso).getUTCDay() + 6) % 7; // Mon = 0 … Sun = 6
+  return addDays(iso, -dow);
+}
+
+/**
+ * The n ISO weeks ending with the week that contains `endISO`, oldest →
+ * newest, each given as its Monday. The weekly counterpart of lastNDates.
+ */
+export function lastNWeeks(endISO: string, n: number): string[] {
+  const monday = startOfWeek(endISO);
+  const out: string[] = [];
+  for (let i = n - 1; i >= 0; i--) out.push(addDays(monday, -i * 7));
+  return out;
+}
+
 /** Short weekday label: Mon / Tue / Wed … */
 export function dayLabel(iso: string): string {
   return DAY_SHORT[parseUTC(iso).getUTCDay()] ?? '';
